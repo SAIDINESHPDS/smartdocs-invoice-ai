@@ -1,4 +1,4 @@
-# The Invoice That Almost Got Paid — [Your Name]
+# The Invoice That Almost Got Paid — Sai Dinesh
 
 ## The problem, in my words
 
@@ -134,7 +134,9 @@ live Gemini extraction was performed during verification.
 
 ## Demo: [link to a 3–5 minute video]
 
-A short 15.4-second clerk-review clip has been recorded locally, but it does not
-meet the challenge's 3–5 minute requirement and is not hosted. Record a
-full-length demonstration, upload it to an approved host, and replace this
-placeholder with its shareable link before submission.
+The existing 15.4-second clerk-review recording is a local preview only; it
+does not meet the required 3–5-minute final demonstration length. No hosted
+final demonstration link is available yet. The step-by-step 4:20 recording plan
+and synthetic fixture instructions are in
+[DEMO_SCRIPT.md](./DEMO_SCRIPT.md). Replace the placeholder heading above with
+the hosted final video URL before submission.

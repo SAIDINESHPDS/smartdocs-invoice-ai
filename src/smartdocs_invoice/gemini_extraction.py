@@ -9,7 +9,7 @@ from typing import TypeGuard
 from google import genai
 from google.genai import errors
 
-DEFAULT_GEMINI_MODEL = "gemini-helium"
+DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
 GEMINI_EXTERNAL_PROCESSING_NOTICE = (
     "Invoice text is sent to Google's Gemini API. Google lists free-tier content "
     "as potentially used to improve its products. Only continue if your "

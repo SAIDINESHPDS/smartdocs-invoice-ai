@@ -32,7 +32,7 @@ python -m pytest tests/test_synthetic_invoice_scenarios.py -q
 | OCR tests: `python -m pytest tests/test_document_processing.py -q` | **11 passed**. | Includes Tesseract OCR on generated synthetic PNG and scanned-PDF text, plus invalid-input and missing-engine behavior. These are document-processing tests, not full invoice extraction cases. |
 | Gemini integration tests | Passed as part of the full suite using a mocked provider. | No `GEMINI_API_KEY` was used for a live request; real provider extraction, quotas, and current model availability remain unverified. |
 | Streamlit startup | AppTest starts without Gemini credentials and initializes a temporary SQLite database. | No live Gemini call is made; interactive end-to-end clerk workflow is not fully covered by this smoke test. |
-| Live browser clerk-review demo | A synthetic invoice began with a 1.00 subtotal-plus-tax mismatch; the clerk corrected the total and saved revision 2. | The UI displayed the mismatch, confirmed the clerk correction, and stated that no payment was authorized. The 15.4-second local recording is shorter than the challenge's 3–5 minute target and is not hosted. |
+| Live browser clerk-review demo | A synthetic invoice began with a 1.00 subtotal-plus-tax mismatch; the clerk corrected the total and saved revision 2. | The UI displayed the mismatch, confirmed the clerk correction, and stated that no payment was authorized. The 15.4-second local recording is a preview only, not the required 3–5-minute final demonstration; no hosted final demonstration link is available yet. |
 | `python -m pip check` | No broken requirements found. | Checks installed dependency consistency only. |
 | Pylance workspace diagnostics | No diagnostics reported. | Static diagnostics are not a substitute for runtime tests. |
 
@@ -42,7 +42,9 @@ python -m pytest tests/test_synthetic_invoice_scenarios.py -q
   not claim that Gemini extracted those fields from scanned source documents.
 - OCR behavior has separate synthetic image/PDF tests, but no complete
   upload-to-OCR-to-Gemini scenario was verified.
-- No real council invoice, stakeholder answer, hosted deployment, or
-  demonstration recording was available for this run.
+- No real council invoice, stakeholder answer, or hosted deployment was
+  available for this run. A 15.4-second local browser-demo preview exists; it
+  does not meet the required 3–5-minute final recording length, and no hosted
+  final demonstration link is available yet.
 - A technically valid invoice is still subject to the council's human review
   and payment authorization process.
