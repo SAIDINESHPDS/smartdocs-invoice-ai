@@ -104,11 +104,14 @@ The current verification run on 2027-01-01 used synthetic invoice data:
 - `python -m pip check`: no broken requirements.
 - Pylance workspace diagnostics: no reported diagnostics.
 
-The synthetic invoice cases exercise validation and storage with structured
-inputs. They do not represent a full upload-to-live-Gemini integration. Gemini
-provider behavior is tested with a mock; no live Gemini request was made.
-See the detailed inputs and outcomes in
-[VERIFICATION_LOG.md](./VERIFICATION_LOG.md).
+The five synthetic invoice cases exercise validation and storage with
+structured inputs, not the full upload-to-live-Gemini path. Separately, one
+live request processed OCR text from the synthetic scanned invoice
+`DEMO-INV-2048` after explicit consent. Gemini returned structured fields and
+an uncertainty for the mismatched total; local validation independently
+flagged the GBP 1.00 discrepancy. The result was not saved to the review queue.
+This single live example does not establish extraction reliability. See
+[VERIFICATION_LOG.md](./VERIFICATION_LOG.md) for scope and limits.
 
 ## How I used AI tools
 
@@ -119,8 +122,8 @@ diagnostics rather than treating generated code as verified.
 Gemini is a separate, optional runtime extraction provider. Its output is
 treated as untrusted input, parsed into the invoice schema, and checked by
 local validation. The app requires explicit consent before sending invoice
-text to Google. No real customer invoice was provided for this project, and no
-live Gemini extraction was performed during verification.
+text to Google. No real customer invoice was provided; the only live request
+used synthetic test text.
 
 ## What I'd do next with more time
 
@@ -128,7 +131,7 @@ live Gemini extraction was performed during verification.
   existing payment workflow before using real data.
 - Add authentication, role-based access, secure deployment, and an agreed
   retention policy before handling operational invoices.
-- Test authorized live Gemini extraction with synthetic documents and verify
+- Expand live Gemini checks across synthetic document layouts and verify
   current provider privacy and model terms.
 - Expand OCR coverage for mixed text-and-image PDF pages and additional
   languages after confirming business needs.
@@ -136,6 +139,10 @@ live Gemini extraction was performed during verification.
   record and host a full-length demonstration.
 
 ## Demo: [link to a 3–5 minute video]
+
+**Live application:** [AI Invoice Intelligence & Verification System](https://smartdocs-invoice-ai-m6f5godzz5rzfpdsudardm.streamlit.app/).
+This public, unauthenticated demo is for synthetic invoices only; do not
+upload real or sensitive documents.
 
 The existing 15.4-second clerk-review recording is a local preview only; it
 does not meet the required 3–5-minute final demonstration length. No hosted
