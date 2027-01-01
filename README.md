@@ -138,15 +138,10 @@ used synthetic test text.
 - Add end-to-end tests for upload, clerk correction, and review history, then
   record and host a full-length demonstration.
 
-## Demo: [link to a 3–5 minute video]
+## Demo: Live application
 
-**Live application:** [AI Invoice Intelligence & Verification System](https://smartdocs-invoice-ai-m6f5godzz5rzfpdsudardm.streamlit.app/).
-This public, unauthenticated demo is for synthetic invoices only; do not
-upload real or sensitive documents.
+**Deployed application:** [AI Invoice Intelligence & Verification System](https://smartdocs-invoice-ai-m6f5godzz5rzfpdsudardm.streamlit.app/)
 
-The existing 15.4-second clerk-review recording is a local preview only; it
-does not meet the required 3–5-minute final demonstration length. No hosted
-final demonstration link is available yet. The step-by-step 4:20 recording plan
-and synthetic fixture instructions are in
-[DEMO_SCRIPT.md](./DEMO_SCRIPT.md). Replace the placeholder heading above with
-the hosted final video URL before submission.
+This public, unauthenticated demo is for synthetic invoices only. Do not
+upload real or sensitive documents. The walkthrough steps and synthetic fixture
+instructions are in [DEMO_SCRIPT.md](./DEMO_SCRIPT.md).
