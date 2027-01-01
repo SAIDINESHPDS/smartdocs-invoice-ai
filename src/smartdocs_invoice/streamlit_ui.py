@@ -13,6 +13,7 @@ from uuid import uuid4
 import pandas as pd
 import streamlit as st
 from pydantic import ValidationError
+from streamlit.errors import StreamlitSecretNotFoundError
 
 from smartdocs_invoice.document_processing import (
     DocumentProcessingError,
@@ -179,21 +180,22 @@ def _render_gemini_controls(pending: _PendingDocument) -> None:
     st.markdown("#### AI-assisted field extraction")
     st.info(GEMINI_EXTERNAL_PROCESSING_NOTICE)
 
-    api_key_configured = bool(os.environ.get("GEMINI_API_KEY", "").strip())
-    if not api_key_configured:
+    api_key = _get_gemini_api_key()
+    if api_key is None:
         st.warning(
             "Gemini is not configured. No AI request will be made. Set "
-            "`GEMINI_API_KEY` in the environment to enable it; you can still "
-            "create a manual review item."
+            "`GEMINI_API_KEY` in the environment or add it to Streamlit "
+            "Community Cloud app Secrets; you can still create a manual "
+            "review item."
         )
 
     consent_key = f"gemini_consent_{pending['id']}"
     consent = st.checkbox(
         "I confirm that sending this invoice text to Google Gemini is permitted.",
         key=consent_key,
-        disabled=not api_key_configured,
+        disabled=api_key is None,
     )
-    can_extract = api_key_configured and bool(pending["text"]) and consent
+    can_extract = api_key is not None and bool(pending["text"]) and consent
     if st.button(
         "Extract fields with Gemini",
         disabled=not can_extract,
@@ -202,6 +204,7 @@ def _render_gemini_controls(pending: _PendingDocument) -> None:
         try:
             extracted = extract_invoice_data(
                 str(pending["text"]),
+                api_key=api_key,
                 consent_to_external_processing=True,
             )
             invoice = InvoiceData.model_validate(extracted)
@@ -211,6 +214,20 @@ def _render_gemini_controls(pending: _PendingDocument) -> None:
             pending["invoice_data"] = invoice.model_dump(mode="json")
             pending["source"] = "gemini"
             st.success("Gemini returned structured fields. Review them before saving.")
+
+
+def _get_gemini_api_key() -> str | None:
+    environment_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if environment_key:
+        return environment_key
+
+    try:
+        secret_key = st.secrets.get("GEMINI_API_KEY", "")
+    except StreamlitSecretNotFoundError:
+        return None
+    if isinstance(secret_key, str) and secret_key.strip():
+        return secret_key.strip()
+    return None
 
 
 def _render_extraction_preview(pending: _PendingDocument) -> None:

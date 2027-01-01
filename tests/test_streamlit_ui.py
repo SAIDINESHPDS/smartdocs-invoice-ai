@@ -5,7 +5,37 @@ from pathlib import Path
 from streamlit.testing.v1 import AppTest
 
 from smartdocs_invoice import InvoiceData, SQLiteInvoiceRepository
-from smartdocs_invoice.streamlit_ui import _needs_clerk_attention
+from smartdocs_invoice import streamlit_ui
+from smartdocs_invoice.streamlit_ui import (
+    _get_gemini_api_key,
+    _needs_clerk_attention,
+)
+
+
+def test_gemini_api_key_prefers_environment_over_streamlit_secret(
+    monkeypatch,
+) -> None:
+    monkeypatch.setenv("GEMINI_API_KEY", " environment-key ")
+    monkeypatch.setattr(
+        streamlit_ui.st,
+        "secrets",
+        {"GEMINI_API_KEY": "streamlit-key"},
+    )
+
+    assert _get_gemini_api_key() == "environment-key"
+
+
+def test_gemini_api_key_reads_streamlit_secret_when_environment_is_unset(
+    monkeypatch,
+) -> None:
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.setattr(
+        streamlit_ui.st,
+        "secrets",
+        {"GEMINI_API_KEY": " streamlit-key "},
+    )
+
+    assert _get_gemini_api_key() == "streamlit-key"
 
 
 def test_app_starts_without_gemini_configuration(

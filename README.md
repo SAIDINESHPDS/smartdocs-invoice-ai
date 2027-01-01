@@ -66,8 +66,11 @@ streamlit run streamlit_app.py
 The default SQLite database is `data\invoices.sqlite3`. To use another
 database, set `SMARTDOCS_DB_PATH`.
 
-Gemini extraction is optional. To enable it, configure `GEMINI_API_KEY` in the
-process environment; `GEMINI_MODEL` can override the default model. The clerk
+Gemini extraction is optional. For local runs, configure `GEMINI_API_KEY` in
+the process environment. On Streamlit Community Cloud, add
+`GEMINI_API_KEY = "your-key"` to the app's **Settings → Secrets** TOML; the
+secret is read by the app and must not be committed to GitHub. `GEMINI_MODEL`
+can override the default model through the process environment. The clerk
 must also explicitly consent before invoice text is sent to Google. The app
 displays a data-processing notice because provider terms and free-tier
 availability can change. Do not send council or supplier data unless the
@@ -94,7 +97,7 @@ file bytes.
 
 The current verification run on 2027-01-01 used synthetic invoice data:
 
-- `python -m pytest -q`: **52 passed**.
+- `python -m pytest -q`: **54 passed**.
 - Five named synthetic invoice scenarios: **5 passed**.
 - Document processing and OCR tests: **11 passed**, including generated PNG
   and scanned-PDF OCR with Tesseract.

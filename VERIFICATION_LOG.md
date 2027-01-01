@@ -28,8 +28,9 @@ python -m pytest tests/test_synthetic_invoice_scenarios.py -q
 
 | Check | Actual result | Scope and limitation |
 |---|---|---|
-| Full suite: `python -m pytest -q` | **52 passed**. | Includes the five scenarios above, SQLite, validation, Gemini contract mocks, document processing, and Streamlit startup tests. |
+| Full suite: `python -m pytest -q` | **54 passed**. | Includes the five scenarios above, SQLite, validation, Gemini contract mocks, Gemini key-source tests, document processing, and Streamlit startup tests. |
 | OCR tests: `python -m pytest tests/test_document_processing.py -q` | **11 passed**. | Includes Tesseract OCR on generated synthetic PNG and scanned-PDF text, plus invalid-input and missing-engine behavior. These are document-processing tests, not full invoice extraction cases. |
+| Gemini key configuration | 2 passed as part of the full suite. | Verifies environment-key precedence and Streamlit Cloud `st.secrets` fallback. No live Gemini request was made. |
 | Gemini integration tests | Passed as part of the full suite using a mocked provider. | No `GEMINI_API_KEY` was used for a live request; real provider extraction, quotas, and current model availability remain unverified. |
 | Streamlit startup | AppTest starts without Gemini credentials and initializes a temporary SQLite database. | No live Gemini call is made; interactive end-to-end clerk workflow is not fully covered by this smoke test. |
 | Live browser clerk-review demo | A synthetic invoice began with a 1.00 subtotal-plus-tax mismatch; the clerk corrected the total and saved revision 2. | The UI displayed the mismatch, confirmed the clerk correction, and stated that no payment was authorized. The 15.4-second local recording is a preview only, not the required 3–5-minute final demonstration; no hosted final demonstration link is available yet. |
